@@ -1,70 +1,67 @@
-# Getting Started with Create React App
+# React Calculator
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A simple calculator application built with React (functional components and hooks). This project demonstrates basic state management with useState and simple arithmetic operations in a small, easy-to-read codebase.
 
-## Available Scripts
+## Features
+- Basic arithmetic: addition, subtraction, multiplication, division
+- Division-by-zero handling with a friendly error message
+- Results displayed immediately after pressing "="
+- Clear button to reset inputs and result
+- Uses numeric inputs (type="number") and parses values with parseFloat
+- Division results formatted to 2 decimal places
 
-In the project directory, you can run:
+## Demo
+- Enter two numbers in the "First Number" and "Second Number" fields.
+- Choose an operation by clicking one of the operator buttons (+, -, *, /).
+- Click "=" to compute the result.
+- Click "Clear" to reset both inputs and the result.
 
-### `npm start`
+## Installation
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Prerequisites:
+- Node.js (v12+ recommended)
+- npm or yarn
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Install and run:
+1. Clone the repository or copy the project files.
+2. Install dependencies:
+   - npm: `npm install`
+   - yarn: `yarn`
+3. Start the development server:
+   - npm: `npm start`
+   - yarn: `yarn start`
+4. Open http://localhost:3000 in a browser.
 
-### `npm test`
+## Project structure (relevant files)
+- src/
+  - App.js        - Main calculator component and logic
+  - App.css       - Styles for the calculator UI
+- public/
+  - index.html
+- package.json    - Scripts and dependencies
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Implementation notes
+- State:
+  - num1, num2: stored as strings (from input values) and converted with parseFloat for calculations.
+  - operation: stores the selected operation as a string ('add', 'subtract', 'multiply', 'divide').
+  - result: stores the computed result or an informational/error string.
+- Division-by-zero:
+  - If the second number is zero, the app sets result to "Error (divide by 0)".
+- Formatting:
+  - Division results are formatted with toFixed(2) to show two decimal places.
+- Validation:
+  - If no operation is selected when "=" is pressed, the app sets result to "Select an operation".
+  - Empty inputs may produce NaN if parsed; ensure inputs are provided before computing.
 
-### `npm run build`
+## Potential improvements
+- Improve input validation and display helpful messages for invalid inputs.
+- Add keyboard support (Enter to calculate, numeric keypad handling).
+- Allow chaining operations and operation history.
+- Add unit tests for calculation functions.
+- Improve UI/UX and accessibility (ARIA labels, focus management).
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Contributing
+Contributions are welcome. Open an issue or submit a pull request with a clear description of changes or improvements.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## Origin
+This project is provided by Joseph Manizabayo
